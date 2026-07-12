@@ -1,11 +1,13 @@
 import client from './client';
 
-export function login({ email, password }) {
-  return client.post('/auth/login', { email, password }).then((res) => res.data);
+export function login({ identifier, password }) {
+  return client.post('/auth/login', { identifier, password }).then((res) => res.data);
 }
 
-export function signup({ name, email, password }) {
-  return client.post('/auth/signup', { name, email, password }).then((res) => res.data);
+export function signup({ username, email, mobileNumber, password, gymId, location, totalMembers }) {
+  return client
+    .post('/auth/signup', { username, email, mobileNumber, password, gymId, location, totalMembers })
+    .then((res) => res.data);
 }
 
 export function fetchCurrentUser() {

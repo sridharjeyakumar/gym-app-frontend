@@ -12,7 +12,7 @@ export default ({ config }) => ({
   version: '1.0.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
-  userInterfaceStyle: 'light',
+  userInterfaceStyle: 'dark',
   ios: {
     supportsTablet: true,
   },
@@ -27,6 +27,7 @@ export default ({ config }) => ({
   web: {
     favicon: './assets/favicon.png',
   },
+  plugins: ['expo-font'],
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL || ENV_API_URLS[appEnv],
   },

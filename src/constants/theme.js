@@ -15,9 +15,21 @@ export const theme = {
     lg: 16,
   },
   fontSize: {
-    sm: 14,
-    md: 16,
+    sm: 12,
+    md: 15,
     lg: 20,
-    xl: 28,
+    xl: 30,
+  },
+  heading: {
+    fontWeight: '900',
+    fontStyle: 'italic',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  eyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 1.5,
   },
 };

@@ -11,7 +11,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.title}>Welcome{user?.name ? `, ${user.name}` : ''}</Text>
+        <Text style={styles.title}>Welcome{user?.username ? `, ${user.username}` : ''}</Text>
         <Text style={styles.subtitle}>You're logged in. This is a placeholder Home screen.</Text>
       </View>
 
