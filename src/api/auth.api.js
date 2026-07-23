@@ -13,3 +13,7 @@ export function signup({ username, email, mobileNumber, password, gymId, locatio
 export function fetchCurrentUser() {
   return client.get('/auth/me').then((res) => res.data);
 }
+
+export function fetchGymOwners() {
+  return client.get('/auth/gym-owners').then((res) => res.data);
+}

@@ -27,7 +27,15 @@ export default ({ config }) => ({
   web: {
     favicon: './assets/favicon.png',
   },
-  plugins: ['expo-font'],
+  plugins: [
+    'expo-font',
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'Allow access to your photos to attach an exercise image.',
+      },
+    ],
+  ],
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL || ENV_API_URLS[appEnv],
   },

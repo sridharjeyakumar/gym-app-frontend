@@ -1,7 +1,11 @@
 import { createContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AUTH_TOKEN_KEY } from '../api/client';
-import { login as loginRequest, signup as signupRequest } from '../api/auth.api';
+import {
+  login as loginRequest,
+  signup as signupRequest,
+  fetchCurrentUser,
+} from '../api/auth.api';
 
 export const AuthContext = createContext(null);
 
@@ -11,8 +15,17 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    AsyncStorage.getItem(AUTH_TOKEN_KEY).then((storedToken) => {
-      if (storedToken) setToken(storedToken);
+    AsyncStorage.getItem(AUTH_TOKEN_KEY).then(async (storedToken) => {
+      if (storedToken) {
+        setToken(storedToken);
+        try {
+          const { user: storedUser } = await fetchCurrentUser();
+          setUser(storedUser);
+        } catch {
+          await AsyncStorage.removeItem(AUTH_TOKEN_KEY);
+          setToken(null);
+        }
+      }
       setIsLoading(false);
     });
   }, []);

@@ -2,11 +2,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { ActivityIndicator, View } from 'react-native';
 import AuthNavigator from './AuthNavigator';
 import TabNavigator from './TabNavigator';
+import AdminNavigator from './AdminNavigator';
 import { useAuth } from '../hooks/useAuth';
 import { theme } from '../constants/theme';
 
 export default function AppNavigator() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, user } = useAuth();
 
   if (isLoading) {
     return (
@@ -16,9 +17,17 @@ export default function AppNavigator() {
     );
   }
 
+  function renderAuthenticated() {
+    return user?.role === 'super_admin' ? <AdminNavigator /> : <TabNavigator />;
+  }
+
   return (
-    <NavigationContainer>
-      {isAuthenticated ? <TabNavigator /> : <AuthNavigator />}
+    <NavigationContainer
+      documentTitle={{
+        formatter: (options, route) => options?.title ?? route?.name ?? 'Endurance',
+      }}
+    >
+      {isAuthenticated ? renderAuthenticated() : <AuthNavigator />}
     </NavigationContainer>
   );
 }

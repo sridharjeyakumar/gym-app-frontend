@@ -7,9 +7,6 @@ export const AUTH_TOKEN_KEY = 'auth_token';
 const client = axios.create({
   baseURL: API_BASE_URL,
   timeout: 15000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
 });
 
 client.interceptors.request.use(async (config) => {
